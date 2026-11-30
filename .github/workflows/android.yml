@@ -27,6 +27,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Mark app version for the web (업데이트 확인용)
+        run: node -e "const f='capacitor.config.json',c=JSON.parse(require('fs').readFileSync(f));c.android=Object.assign({},c.android,{appendUserAgent:'SMNAppDev/${{ github.run_number }}'});require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
+
       - name: Sync web files into the Android project
         run: npx cap sync android
 
