@@ -295,7 +295,7 @@ body.hm .dlg .pri,body.hm .dlg .no,body.hm .dlg .yes{font-size:.8rem;padding:.35
       <circle class="sp s3" cx="108" cy="150" r="1.8"/>
     </svg>
   </div><div class="stitle">생명나무</div><p class="sub">말씀 묵상 노트</p></div></div>
-<script>(function(){var s=document.getElementById("splash");if(!s)return;var done=false,t0=Date.now(),wt=0;function end(){if(done)return;done=true;clearTimeout(wt);s.style.opacity="0";setTimeout(function(){s.remove()},650)}function ready(){var w=1200-(Date.now()-t0);if(w<=0)end();else{clearTimeout(wt);wt=setTimeout(end,w)}}window.__splashEnd=function(){if(!done)ready()};s.addEventListener("click",end);setTimeout(end,3200);if(window.__appReady)ready()})();</script>
+<script>(function(){var s=document.getElementById("splash");if(!s)return;var done=false,t0=Date.now(),wt=0;function end(){if(done)return;done=true;clearTimeout(wt);s.style.opacity="0";setTimeout(function(){s.remove()},650)}function ready(){var w=1200-(Date.now()-t0);if(w<=0)end();else{clearTimeout(wt);wt=setTimeout(end,w)}}window.__splashEnd=function(){if(!done&&window.__appReady&&window.__authReady)ready()};s.addEventListener("click",end);setTimeout(end,4000);window.__splashEnd()})();</script>
 <main>
 <h1>말씀 묵상 노트</h1>
 <div id="v-home" role="tabpanel">
@@ -1108,9 +1108,9 @@ return withTimeout(Promise.resolve(acSb.auth.signOut()),15000).then(acNo,acNo).t
 function acLogout(){confirmBox(tr("aLoConf"),function(){acSetSt("busy");acFlush().then(function(ok){if(!ok){acUi();acInfo(tr("aLoFail"));return}acLeave()})},tr("aLogout"))}
 function acDelete(){confirmBox(tr("aDelConf"),function(){acReq(acSb.rpc("delete_my_account")).then(function(){return acLeave()}).then(function(){acInfo(tr("aDeleted"))},function(e){acInfo(acErr(e))})},tr("aDel"))}
 function acStored(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.+-auth-token$/.test(k)){var v=JSON.parse(localStorage.getItem(k)),u=v&&(v.user||(v.currentSession&&v.currentSession.user));if(u&&u.id)return u}}}catch(e){}return null}
-function acBoot(){var done=false;function fin(u){if(done)return;done=true;if(u&&!acUser)acBegin(u.id,acCachedNick(u.id));acChecked=true;acUi()}
+function acBoot(){var done=false;function fin(u){if(done)return;done=true;if(u&&!acUser)acBegin(u.id,acCachedNick(u.id));acChecked=true;acUi();window.__authReady=true;window.__splashEnd&&window.__splashEnd()}
 withTimeout(Promise.resolve(acSb.auth.getSession()),8000).then(function(r){var u=r&&r.data&&r.data.session&&r.data.session.user;fin(u||acStored())},function(){fin(acStored())})}
-function acInit(){acUi();if(!acSb)return;
+function acInit(){acUi();if(!acSb){window.__authReady=true;return}
 document.getElementById("alogin").onclick=function(){acAuthDlg("in")};
 document.getElementById("asignup").onclick=function(){acAuthDlg("up")};
 document.getElementById("gin").onclick=function(){acAuthDlg("in")};
