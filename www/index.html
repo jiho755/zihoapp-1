@@ -148,7 +148,7 @@ body.hm .mini[aria-pressed="true"]{background:var(--btn);color:var(--on-btn);bor
 .sbusy{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.4rem 0;color:var(--sub);font-size:.95rem}
 .sold{margin:0;text-align:center;font-size:.9rem;line-height:1.6;color:var(--sub);word-break:keep-all}
 .glnk{display:block;margin:.6rem auto 0;min-height:44px;padding:.5rem .6rem;background:none;border:0;font:inherit;font-size:.88rem;color:var(--accent);text-decoration:underline;cursor:pointer}
-.glnk[hidden],.gsec[hidden],.gsoc[hidden],#asignup[hidden]{display:none}#gbtns.old #gagree{order:3;margin-top:.3rem}#aout.old{display:flex;gap:.5rem;flex-wrap:wrap}
+#gin[hidden],#alogin[hidden],.glnk[hidden],.gsec[hidden],.gsoc[hidden],#asignup[hidden]{display:none}#gbtns.old #gagree{order:3;margin-top:.3rem}#aout.old{display:flex;gap:.5rem;flex-wrap:wrap}
 #gagree{margin:.9rem 0 0;font-size:.8rem;line-height:1.6;color:var(--sub);word-break:keep-all}#gagree a{color:var(--sub);text-decoration:underline}
 
 #splash{position:fixed;inset:0;z-index:1000;background:#f4efe4;color:#2d3b30;--ink:#2d3b30;--sub:#6a7667;--accent:#3f6149;--leaf:#6f9a6b;--leaf2:#8fb487;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease;cursor:pointer}
@@ -946,7 +946,7 @@ acGateTx();
 if(!acSb){b.hidden=true;m.textContent=tr("gNo");m.hidden=false}else if(!acChecked){b.hidden=true;m.textContent=tr("gChk");m.hidden=false}else{b.hidden=false;m.textContent="";m.hidden=true}}
 function acUi(){acGate();acGreet();var el=document.getElementById("acct");if(!el)return;el.hidden=!acSb;var sa=document.getElementById("sm-acct");if(sa)sa.hidden=!acSb;if(!acSb)return;
 document.getElementById("aout").hidden=!!acUser;document.getElementById("ain").hidden=!acUser;
-if(acUser){document.getElementById("anl").textContent=tr("aNickIs");document.getElementById("anick").textContent=acUser.nick||"";var soc=!!acUser.pv;document.getElementById("aml").textContent=soc?tr("sVia",{p:acPvName(acUser.pv)}):tr("aEmIs");document.getElementById("amail").textContent=soc?"":(acUser.mail||"");document.getElementById("amr").hidden=soc?false:!acUser.mail;document.getElementById("arot").parentNode.hidden=soc;
+if(acUser){document.getElementById("anl").textContent=tr("aNickIs");document.getElementById("anick").textContent=acUser.nick||"";var soc=!!acUser.pv,lg=acLegacyUi();document.getElementById("aml").textContent=soc?tr("sVia",{p:acPvName(acUser.pv)}):tr("aEmIs");document.getElementById("amail").textContent=soc?"":(acUser.mail||"");document.getElementById("amr").hidden=soc?false:!(lg&&acUser.mail);document.getElementById("arot").parentNode.hidden=soc||!lg;
 var st=document.getElementById("ast");st.textContent=acSyncTxt();st.className="hint"+(acSt==="fail"?" fail":"")}}
 function acKeepMail(){try{if(acUser&&acUser.mail)localStorage.setItem(ACM,JSON.stringify({id:acUser.id,m:acUser.mail}))}catch(e){}}
 function acCachedMail(id){try{var v=JSON.parse(localStorage.getItem(ACM));return v&&v.id===id?v.m:""}catch(e){return ""}}
@@ -979,10 +979,10 @@ store(arr);acReady=true;acStarting=false;if(ch)refreshAll();acAlive();return acF
 function acNickFetch(){if(!acUser||acUser.nick)return;var id=acUser.id;acReq(acSb.from("profiles").select("nickname").eq("id",id).maybeSingle()).then(function(r){if(r.data&&r.data.nickname&&acUser&&acUser.id===id){acUser.nick=r.data.nickname;acKeepNick();acUi()}},acNo)}
 /* --- auth --- */
 function acOwn(id){var o="";try{o=localStorage.getItem(ACO)||""}catch(e){}if(o&&o!==id){store([]);refreshAll()}try{localStorage.setItem(ACO,id)}catch(e){}}
-function acChkEmail(){var id=acUser&&acUser.id;if(!id||acUser.pv)return;var c=acCachedMail(id);if(c){acUser.mail=c;acUi();return}
+function acChkEmail(){var id=acUser&&acUser.id;if(!id||acUser.pv||!acLegacyUi())return;var c=acCachedMail(id);if(c){acUser.mail=c;acUi();return}
 acReq(acSb.rpc("my_email")).then(function(r){if(!acUser||acUser.id!==id)return;if(r.data){acUser.mail=r.data;acKeepMail();acUi()}else acEmailWait(id)},acNo)}
-window.addEventListener("online",function(){if(acUser&&!acUser.pv&&!acUser.mail&&acSb)acChkEmail()});
-function acEmailWait(id){if(!acUser||acUser.id!==id||acUser.mail||acUser.pv)return;if(document.querySelector(".ov")){setTimeout(function(){acEmailWait(id)},500);return}acEmailDlg()}
+window.addEventListener("online",function(){if(acUser&&!acUser.pv&&!acUser.mail&&acSb&&acLegacyUi())acChkEmail()});
+function acEmailWait(id){if(!acUser||acUser.id!==id||acUser.mail||acUser.pv||!acLegacyUi())return;if(document.querySelector(".ov")){setTimeout(function(){acEmailWait(id)},500);return}acEmailDlg()}
 function acBegin(id,nick,skipMail,pv){acOwn(id);acUser={id:id,nick:nick,pv:pv||""};tStart(id);vStart(id);acReady=false;acStarting=false;acPushed={};acKeepNick();acUi();apply();acStart();acNickFetch();if(!skipMail)acChkEmail()}
 function acSignUp(nick,pw){var code=acGenCode(),uid=null;
 return withTimeout(acSb.auth.signUp({email:acMail(nick),password:pw}).then(function(r){acChk(r);var u=r.data&&r.data.user;if(!u||!r.data.session)throw new Error("no session");uid=u.id;
@@ -993,6 +993,9 @@ return withTimeout(acSb.auth.signInWithPassword({email:acMail(nick),password:pw}
 return acReq(acSb.from("profiles").select("nickname").eq("id",uid).maybeSingle()).then(function(p){if(p.data&&p.data.nickname)nn=p.data.nickname;else return acReq(acSb.from("profiles").insert({id:uid,nickname:nick})).then(acNo,acNo)},acNo)}).then(function(){return Promise.resolve(acSb.rpc("revoke_other_sessions")).then(acNo,acNo)}).then(function(){acBegin(uid,nn);return {}}),30000)
 .catch(function(e){return {err:acErr(e)}})}
 /* --- social login (Google / Kakao) --- */
+/* LEGACY_OLD_APP: 닉네임 가입·로그인·이메일 인증·복구코드는 소셜 플러그인이 없는 구버전 앱(old-native)에서만 살려 둠. 구버전 지원을 끝낼 때 false 한 줄로 전부 꺼짐 */
+var LEGACY_OLD_APP=true;
+function acLegacyUi(){return LEGACY_OLD_APP&&acSocMode()==="old"}
 var acOldUpd=false,AC_DEEP="com.jiho.saengmyeongnamu://auth",acSocBusy=false,acSocEx=false,acSocMsg="",acSocTm=0,acSocLast="",acNickOpen=false;
 var AC_GSVG='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 var AC_KSVG='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#000" fill-opacity=".9" d="M12 3C6.48 3 2 6.58 2 11c0 2.86 1.87 5.37 4.68 6.78-.2.74-.74 2.7-.85 3.12-.13.52.19.51.4.37.17-.11 2.65-1.8 3.73-2.53.67.1 1.35.15 2.04.15 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>';
@@ -1010,11 +1013,11 @@ function acSocPaint(){var mode=acSocMode(),old=mode==="old";[].forEach.call(docu
 h.querySelector('[data-sp="google"] span').textContent=tr("sGoogle");h.querySelector('[data-sp="kakao"] span').textContent=tr("sKakao");
 [].forEach.call(h.querySelectorAll(".sbtn"),function(b){b.hidden=old||acSocBusy});
 var bz=h.querySelector(".sbusy");bz.hidden=!acSocBusy;bz.firstChild.textContent=tr("sBusy");bz.lastChild.textContent=tr("cCancel");bz.lastChild.hidden=acSocEx;
-h.hidden=old&&!acOldUpd;var od=h.querySelector(".sold");od.hidden=!(old&&acOldUpd);od.textContent=tr("sOld");var ub=h.querySelector("[data-up]");ub.hidden=!(old&&acOldUpd);ub.textContent=tr("updCheck");
+var sn=old&&(!LEGACY_OLD_APP||acOldUpd);h.hidden=old&&!sn;var od=h.querySelector(".sold");od.hidden=!sn;od.textContent=tr("sOld");var ub=h.querySelector("[data-up]");ub.hidden=!sn;ub.textContent=tr("updCheck");
 var er=h.querySelector(".serr");er.textContent=acSocMsg;er.hidden=!acSocMsg||old})}
-function acGateTx(){var old=acSocMode()==="old",gi=document.getElementById("gin"),gu=document.getElementById("gup"),al=document.getElementById("alogin"),as=document.getElementById("asignup"),ag=document.getElementById("gagree"),k=0;
+function acGateTx(){var old=acLegacyUi(),gi=document.getElementById("gin"),gu=document.getElementById("gup"),al=document.getElementById("alogin"),as=document.getElementById("asignup"),ag=document.getElementById("gagree"),k=0;
 document.getElementById("gbtns").classList.toggle("old",old);document.getElementById("aout").classList.toggle("old",old);
-gi.className=old?"hfind":"glnk";gi.textContent=tr(old?"aLogin":"sNickLogin");gu.hidden=!old;gu.textContent=tr("aSignup");as.hidden=!old;as.textContent=tr("aSignup");al.className=old?"chip":"glnk";al.textContent=tr(old?"aLogin":"sNickLogin");ag.textContent="";
+gi.className=old?"hfind":"glnk";gi.hidden=!old;gi.textContent=tr("aLogin");gu.hidden=!old;gu.textContent=tr("aSignup");as.hidden=!old;as.textContent=tr("aSignup");al.className=old?"chip":"glnk";al.hidden=!old;al.textContent=tr("aLogin");ag.textContent="";
 if(old){var pa=acEl("a",null,tr("aPriv"));pa.id="gpv";pa.href="privacy.html";pa.onclick=function(e){e.preventDefault();openPrivacy()};ag.appendChild(pa);return}
 tr("sAgree").split(/(\[[^\]]+\])/).forEach(function(t){var m=/^\[(.+)\]$/.exec(t);if(!m){if(t)ag.appendChild(document.createTextNode(t));return}
 var a=acEl("a",null,m[1]),pg=k?"privacy.html":"terms.html";a.id=k?"gpv":"gtm";a.href=pg;a.onclick=function(e){e.preventDefault();openPrivacy(pg)};k++;ag.appendChild(a)})}
@@ -1070,7 +1073,7 @@ document.body.appendChild(ov);document.addEventListener("keydown",key,true);retu
 function acInfo(msg){var d=acEl("div","dlg"),p=acEl("p",null,msg),bt=acEl("div","bt"),ok=acEl("button","pri",tr("aOk")),close;
 d.setAttribute("role","alertdialog");d.setAttribute("aria-modal","true");ok.type="button";bt.appendChild(ok);d.appendChild(p);d.appendChild(bt);
 close=acOv(d,function(){return true});ok.onclick=close;ok.focus()}
-function acAuthDlg(mode){if(mode==="up"&&acSocMode()!=="old")mode="in";var d=acEl("div","dlg"),busy=false,nv="",pv="",close;
+function acAuthDlg(mode){if(!acLegacyUi())return;var d=acEl("div","dlg"),busy=false,nv="",pv="",close;
 d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
 function build(){var su=mode==="up",f=acEl("form"),h=acEl("h3","adt",tr(su?"aSignup":"aLogin"));d.textContent="";f.noValidate=true;f.appendChild(h);
 function fld(id,lab,type,ac,hint){var w=acEl("div","fld"),l=acEl("label",null,tr(lab)),i=acEl("input");l.htmlFor=id;i.id=id;i.type=type;i.setAttribute("autocomplete",ac);i.setAttribute("autocapitalize","off");i.setAttribute("autocorrect","off");i.spellcheck=false;w.appendChild(l);acPwAdd(w,i);if(hint)w.appendChild(acEl("p","hint",tr(hint)));f.appendChild(w);return i}
@@ -1079,7 +1082,7 @@ n.maxLength=10;n.value=nv;p.value=pv;
 if(su){var pl=acEl("p","hint pvl"),pa=acEl("a",null,tr("aPriv"));pa.href="privacy.html";pa.onclick=function(e){e.preventDefault();openPrivacy()};pl.appendChild(pa);f.pvl=pl}
 var er=acEl("p","aerr");er.setAttribute("role","alert");er.hidden=true;f.appendChild(er);
 var bt=acEl("div","bt"),no=acEl("button","no",tr("cCancel")),go=acEl("button","pri",tr(su?"aSignup":"aLogin")),lk=acEl("button","alink",tr(su?"aToLi":"aToSu"));
-no.type="button";go.type="submit";lk.type="button";bt.appendChild(no);bt.appendChild(go);f.appendChild(bt);if(acSocMode()==="old")f.appendChild(lk);if(f.pvl)f.appendChild(f.pvl);
+no.type="button";go.type="submit";lk.type="button";bt.appendChild(no);bt.appendChild(go);f.appendChild(bt);f.appendChild(lk);if(f.pvl)f.appendChild(f.pvl);
 if(!su){var fg=acEl("button","alink",tr("aForgot"));fg.type="button";fg.onclick=function(){if(busy)return;var v=n.value.trim();close();acResetDlg(v)};f.appendChild(fg)}
 d.appendChild(f);
 function lock(b){busy=b;no.disabled=b;go.disabled=b;lk.disabled=b;n.disabled=b;p.disabled=b;if(p2)p2.disabled=b}
@@ -1119,7 +1122,7 @@ function acReset(nick,code,pw){
 return withTimeout(Promise.resolve(acSb.rpc("reset_password_with_code",{p_nickname:nick,p_code:code,p_new_password:pw})).then(acChk).then(function(r){var st=r.data;if(st==="ok")return;throw {code:st==="locked"?"LOCKED":st==="weak"?"WEAK":"BADCODE"}}),30000)
 .then(function(){return acSignIn(nick,pw)}).then(function(r){if(r.err)return {soft:1};return acNewCode().then(function(c){return {code:c}},function(){return {rotFail:1}})},
 function(e){var c=e&&e.code;return {err:c==="LOCKED"?tr("aRstLock"):c==="WEAK"?tr("aPwShort"):c==="BADCODE"?tr("aRstBad"):acErr(e)}})}
-function acResetDlg(nick0){var d=acEl("div","dlg"),busy=false,close,f=acEl("form");
+function acResetDlg(nick0){if(!acLegacyUi())return;var d=acEl("div","dlg"),busy=false,close,f=acEl("form");
 d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");f.noValidate=true;
 f.appendChild(acEl("h3","adt",tr("aRstH")));f.appendChild(acEl("p","hint",tr("aRstP")));
 var n=acFld(f,"arnick","aNickLbl","text","username",""),c=acFld(f,"arcode","aCodeLbl","text","off","aCodeHint"),p=acFld(f,"arpw","aNewPw","password","new-password","aPwHint"),p2=acFld(f,"arpw2","aNewPw2","password","new-password","");
@@ -1135,7 +1138,7 @@ if(!acNickOk(nick)||code.length!==12)return fail(tr("aRstBad"));if(pw.length<8)r
 lock(true);acReset(nick,code,pw).then(function(r){if(r.err){lock(false);fail(r.err);return}close();if(r.soft)acInfo(tr("aRstSoft"));else if(r.code)acCodeDlg(r.code,true);else if(r.rotFail)acInfo(tr("aRotFail"))})};
 close=acOv(d,function(){return !busy});(nick0?c:n).focus()}
 /* --- email verification (required) --- */
-function acEmailDlg(done){var d=acEl("div","dlg"),busy=false,step=0,mail="",sentTo="",left=0,tm=0,rs=null,close0,close;
+function acEmailDlg(done){if(!acLegacyUi())return;var d=acEl("div","dlg"),busy=false,step=0,mail="",sentTo="",left=0,tm=0,rs=null,close0,close;
 d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
 function paint(){if(rs){rs.textContent=left>0?tr("aEmResend")+" ("+left+")":tr("aEmResend");rs.disabled=busy||left>0}}
 function start(){left=60;clearInterval(tm);tm=setInterval(function(){left--;paint();if(left<=0)clearInterval(tm)},1000);paint()}
@@ -1160,7 +1163,7 @@ if(step)paint()}
 close0=acOv(d,function(){return false});close=function(){clearInterval(tm);close0()};
 build();document.getElementById("aeml").focus()}
 /* --- recovery code reissue by email OTP --- */
-function acReissueDlg(nick0,fixed){var d=acEl("div","dlg"),busy=false,step=0,nick=nick0||"",left=0,tm=0,rs=null,close0,close;
+function acReissueDlg(nick0,fixed){if(!acLegacyUi())return;var d=acEl("div","dlg"),busy=false,step=0,nick=nick0||"",left=0,tm=0,rs=null,close0,close;
 d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
 function paint(){if(rs){rs.textContent=left>0?tr("aEmResend")+" ("+left+")":tr("aEmResend");rs.disabled=busy||left>0}}
 function start(){left=60;clearInterval(tm);tm=setInterval(function(){left--;paint();if(left<=0)clearInterval(tm)},1000);paint()}
@@ -1187,7 +1190,7 @@ var nc=acGenCode();lock(true);acSha(nc.replace(/-/g,"")).then(function(h){return
 if(step)paint()}
 close0=acOv(d,function(){if(busy)return false;clearInterval(tm);return true});close=function(){clearInterval(tm);close0()};
 build();var f0=document.getElementById(fixed?"":"arinick");if(f0)f0.focus()}
-function acRotate(){if(!acUser||acUser.pv)return;if(!acUser.nick){acInfo(tr("aGen"));return}var go=function(){confirmBox(tr("aRotConf"),function(){acReissueDlg(acUser.nick,true)},tr("aRot"))};
+function acRotate(){if(!acUser||acUser.pv||!acLegacyUi())return;if(!acUser.nick){acInfo(tr("aGen"));return}var go=function(){confirmBox(tr("aRotConf"),function(){acReissueDlg(acUser.nick,true)},tr("aRot"))};
 if(acUser.mail)return go();
 acReq(acSb.rpc("my_email")).then(function(r){if(!acUser)return;if(r.data){acUser.mail=r.data;acKeepMail();acUi();go()}else acEmailWait(acUser.id)},function(e){acInfo(acErr(e))})}
 /* --- logout / delete --- */
