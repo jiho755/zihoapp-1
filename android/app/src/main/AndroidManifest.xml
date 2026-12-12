@@ -23,6 +23,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- 구글·카카오 로그인 후 외부 브라우저에서 앱으로 돌아오는 주소 (com.jiho.saengmyeongnamu://auth) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.jiho.saengmyeongnamu" android:host="auth" />
+            </intent-filter>
+
         </activity>
 
         <provider

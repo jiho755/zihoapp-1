@@ -46,7 +46,7 @@ html[lang="ko"] .en,html[lang="en"] .ko{display:none}
 <div class="lg" role="group" aria-label="Language"><button type="button" data-l="ko">한국어</button><button type="button" data-l="en">English</button></div></div>
 <div class="ko" lang="ko">
 <h1>개인정보 처리방침</h1>
-<p class="meta">서비스명: 생명나무 (말씀 묵상 노트) · 시행일: 2026년 11월 18일</p>
+<p class="meta">서비스명: 생명나무 (말씀 묵상 노트) · 시행일: 2026년 12월 19일</p>
 
 <p>'생명나무'(이하 "서비스")는 이용자의 개인정보를 소중하게 다루며, 「개인정보 보호법」 등 관련 법령을 지킵니다. 이 방침은 서비스가 어떤 정보를 왜 모으고, 어떻게 보관·보호하는지, 이용자가 어떤 권리를 가지는지를 알려 드립니다.</p>
 
@@ -57,8 +57,9 @@ html[lang="ko"] .en,html[lang="en"] .ko{display:none}
 <h2 id="items">1. 수집하는 개인정보 항목</h2>
 <table>
 <tr><th>구분</th><th>항목</th><th>수집 방법</th></tr>
-<tr><td>회원 가입(필수)</td><td>닉네임, 비밀번호, 이메일 주소</td><td>가입 화면 입력</td></tr>
-<tr><td>본인 확인</td><td>복구코드(원문은 저장하지 않고 암호화한 값만 저장), 이메일 인증번호 발급·확인 기록</td><td>가입·복구코드 재발급 과정에서 자동 생성</td></tr>
+<tr><td>소셜 로그인(필수)</td><td>Google 또는 카카오 계정의 고유 식별자와 이메일 주소. 해당 계정의 이름(닉네임)과 프로필 사진 주소도 함께 전달되며, 이름은 닉네임 기본값을 제안하는 데만 씁니다.</td><td>Google·카카오 로그인 시 이용자의 동의를 받아 해당 회사로부터 전달받음</td></tr>
+<tr><td>닉네임(필수)</td><td>앱에서 쓸 닉네임</td><td>처음 로그인할 때 이용자가 직접 입력</td></tr>
+<tr><td>기존 닉네임 계정</td><td>닉네임, 비밀번호, 이메일 주소, 복구코드(원문은 저장하지 않고 암호화한 값만 저장), 이메일 인증번호 발급·확인 기록</td><td>소셜 로그인 도입 전에 닉네임으로 가입한 계정(이전 버전 앱 포함)에 한함</td></tr>
 <tr><td>이용자가 작성한 내용</td><td>묵상 기록과 예배 기록(선택한 성경 구절, 작성한 메모·설교 노트, 날짜 등)</td><td>이용자가 앱에 직접 입력</td></tr>
 <tr><td>AI 해설 이용 정보</td><td>월별 AI 해설 사용 횟수, 해설을 요청한 성경 구절·주제와 생성된 해설문</td><td>AI 해설 기능 사용 시 자동 생성</td></tr>
 <tr><td>자동 생성 정보</td><td>접속 기록(IP 주소, 접속 시각, 기기·브라우저 정보). 서비스 제공 업체의 서버에 일반적으로 남는 기록입니다.</td><td>서비스 이용 중 자동 수집</td></tr>
@@ -74,8 +75,8 @@ html[lang="ko"] .en,html[lang="en"] .ko{display:none}
 
 <h2 id="use">2. 개인정보의 이용 목적</h2>
 <ul>
-<li>회원 식별, 로그인 및 계정 관리</li>
-<li>비밀번호·복구코드를 잃어버렸을 때의 본인 확인(이메일 인증번호 발송 포함)</li>
+<li>회원 식별, 로그인(Google·카카오 로그인 포함) 및 계정 관리</li>
+<li>기존 닉네임 계정의 비밀번호·복구코드를 잃어버렸을 때의 본인 확인(이메일 인증번호 발송 포함)</li>
 <li>이용자가 작성한 묵상·예배 기록의 저장과 기기 간 동기화</li>
 <li>AI 해설 제공 및 월별 이용 횟수 제한 관리</li>
 <li>서비스 안정성 확보와 부정 이용 방지(인증 시도 횟수 제한 등)</li>
@@ -96,13 +97,15 @@ html[lang="ko"] .en,html[lang="en"] .ko{display:none}
 <p>서비스 제공을 위해 아래 업체에 처리를 맡기고 있으며, 일부는 해외 서버에서 처리됩니다. 위탁받은 업체가 개인정보를 맡긴 목적 외로 쓰지 못하도록 관리합니다.</p>
 <table>
 <tr><th>받는 자</th><th>이전 국가</th><th>항목</th><th>목적</th></tr>
-<tr><td>Supabase Inc.<br>(데이터베이스·인증)</td><td>대한민국 (서버 위치)<br>업체 본사: 미국</td><td>닉네임, 비밀번호(암호화), 이메일, 복구코드(암호화), 묵상·예배 기록, 접속 기록</td><td>회원 인증, 기록 저장·동기화</td></tr>
+<tr><td>Supabase Inc.<br>(데이터베이스·인증)</td><td>대한민국 (서버 위치)<br>업체 본사: 미국</td><td>닉네임, 소셜 로그인으로 전달받은 정보(고유 식별자, 이메일, 이름, 프로필 사진 주소), 기존 닉네임 계정의 비밀번호·복구코드(암호화), 묵상·예배 기록, 접속 기록</td><td>회원 인증, 기록 저장·동기화</td></tr>
 <tr><td>Resend, Inc.<br>(이메일 발송)</td><td>미국</td><td>이메일 주소, 인증번호</td><td>본인 확인용 인증번호 메일 발송</td></tr>
 <tr><td>Google LLC<br>(AI 해설 생성, Gemini API)</td><td>미국</td><td>해설을 요청한 성경 구절·주제(이름·이메일 등 이용자 식별 정보는 제외)</td><td>AI 해설문 생성</td></tr>
 <tr><td>GitHub, Inc.<br>(화면 호스팅)</td><td>미국 등</td><td>접속 기록(IP 주소 등)</td><td>앱 화면·파일 제공</td></tr>
 <tr><td>Google LLC<br>(웹 글꼴)</td><td>미국 등</td><td>접속 기록(IP 주소 등)</td><td>글꼴 파일 제공</td></tr>
 </table>
 <p>이전 시점과 방법: 서비스를 이용하는 동안 네트워크를 통해 전송됩니다. 보유·이용 기간: 위 3항과 같습니다. 국외 이전을 원하지 않으시면 서비스 이용(회원 가입)이 어렵습니다. 이전에 동의하지 않는 경우 계정 삭제를 요청하실 수 있습니다.</p>
+
+<p>Google·카카오 로그인은 이용자가 해당 회사에 직접 로그인하는 방식이며, 그 과정에는 각 회사의 개인정보처리방침이 적용됩니다. 앱은 위 1번 표에 적은 정보만 전달받습니다.</p>
 
 <h2 id="rights">6. 이용자의 권리와 행사 방법</h2>
 <ul>
@@ -149,12 +152,12 @@ html[lang="ko"] .en,html[lang="en"] .ko{display:none}
 
 <h2 id="change">11. 방침의 변경</h2>
 <p>이 방침의 내용이 바뀌면 시행 7일 전에 이 페이지에서 알려 드립니다. 이용자에게 불리한 변경이거나 새로 수집하는 항목이 있는 경우에는 앱 안에서도 안내합니다.</p>
-<p class="meta">공고일·시행일: 2026년 11월 18일</p>
+<p class="meta">공고일: 2026년 12월 12일 · 시행일: 2026년 12월 19일 (이전 버전 시행일: 2026년 11월 18일)</p>
 </div>
 
 <div class="en" lang="en">
 <h1>Privacy Policy</h1>
-<p class="meta">Service: Saengmyeongnamu (Tree of Life – Scripture Meditation Notes) · Effective date: November 18, 2026</p>
+<p class="meta">Service: Saengmyeongnamu (Tree of Life – Scripture Meditation Notes) · Effective date: December 19, 2026</p>
 
 <p>"Saengmyeongnamu" (the "Service") handles your personal information with care and complies with the Personal Information Protection Act of the Republic of Korea and related laws. This policy explains what information the Service collects and why, how it is stored and protected, and what rights you have.</p>
 
@@ -165,8 +168,9 @@ html[lang="ko"] .en,html[lang="en"] .ko{display:none}
 <h2 id="en-items">1. Personal information we collect</h2>
 <table>
 <tr><th>Category</th><th>Items</th><th>How collected</th></tr>
-<tr><td>Sign-up (required)</td><td>Nickname, password, email address</td><td>Entered on the sign-up screen</td></tr>
-<tr><td>Identity verification</td><td>Recovery code (only an encrypted value is stored, never the original), records of email verification codes issued and checked</td><td>Generated automatically during sign-up and recovery code reissue</td></tr>
+<tr><td>Social login (required)</td><td>The unique identifier and email address of your Google or Kakao account. The account name (nickname) and profile picture URL are also passed to us; the name is used only to suggest a default nickname.</td><td>Provided by Google or Kakao with your consent when you sign in</td></tr>
+<tr><td>Nickname (required)</td><td>The nickname you use in the app</td><td>Entered by you on first sign-in</td></tr>
+<tr><td>Existing nickname accounts</td><td>Nickname, password, email address, recovery code (only an encrypted value is stored, never the original), records of email verification codes issued and checked</td><td>Only for accounts created with a nickname before social login was introduced (including older app versions)</td></tr>
 <tr><td>Content you write</td><td>Meditation and worship records (selected Bible verses, notes and sermon notes you write, dates, etc.)</td><td>Entered by you in the app</td></tr>
 <tr><td>AI commentary use</td><td>Monthly count of AI commentaries used, the Bible passage and theme you asked about, and the generated commentary text</td><td>Generated automatically when you use the AI commentary feature</td></tr>
 <tr><td>Automatically generated</td><td>Access logs (IP address, access time, device and browser information) that service providers' servers typically keep.</td><td>Collected automatically while you use the Service</td></tr>
@@ -182,8 +186,8 @@ html[lang="ko"] .en,html[lang="en"] .ko{display:none}
 
 <h2 id="en-use">2. Purposes of use</h2>
 <ul>
-<li>Member identification, login, and account management</li>
-<li>Identity verification if you lose your password or recovery code (including sending email verification codes)</li>
+<li>Member identification, login (including Google and Kakao login), and account management</li>
+<li>Identity verification for existing nickname accounts if you lose your password or recovery code (including sending email verification codes)</li>
 <li>Saving the meditation and worship records you write and syncing them across devices</li>
 <li>Providing AI commentary and managing the monthly usage limit</li>
 <li>Keeping the Service stable and preventing abuse (such as limiting authentication attempts)</li>
@@ -204,13 +208,15 @@ html[lang="ko"] .en,html[lang="en"] .ko{display:none}
 <p>To provide the Service, we entrust processing to the companies below, and some processing takes place on servers abroad. We manage these companies so that they do not use the information for purposes other than those for which it was entrusted.</p>
 <table>
 <tr><th>Recipient</th><th>Country</th><th>Items</th><th>Purpose</th></tr>
-<tr><td>Supabase Inc.<br>(database and authentication)</td><td>Republic of Korea (server location)<br>Company headquarters: United States</td><td>Nickname, password (encrypted), email, recovery code (encrypted), meditation/worship records, access logs</td><td>Member authentication, saving and syncing records</td></tr>
+<tr><td>Supabase Inc.<br>(database and authentication)</td><td>Republic of Korea (server location)<br>Company headquarters: United States</td><td>Nickname, information received through social login (unique identifier, email, name, profile picture URL), password and recovery code of existing nickname accounts (encrypted), meditation/worship records, access logs</td><td>Member authentication, saving and syncing records</td></tr>
 <tr><td>Resend, Inc.<br>(email delivery)</td><td>United States</td><td>Email address, verification code</td><td>Sending verification code emails for identity verification</td></tr>
 <tr><td>Google LLC<br>(AI commentary generation, Gemini API)</td><td>United States</td><td>The Bible passage and theme you asked about (no user-identifying information such as name or email)</td><td>Generating AI commentary</td></tr>
 <tr><td>GitHub, Inc.<br>(screen hosting)</td><td>United States and others</td><td>Access logs (IP address, etc.)</td><td>Delivering app screens and files</td></tr>
 <tr><td>Google LLC<br>(web fonts)</td><td>United States and others</td><td>Access logs (IP address, etc.)</td><td>Delivering font files</td></tr>
 </table>
 <p>When and how: data is transmitted over the network while you use the Service. Retention and use period: same as Section 3. If you do not want your data transferred abroad, it is difficult to use the Service (sign up). If you do not consent to the transfer, you may request deletion of your account.</p>
+
+<p>With Google or Kakao login you sign in directly with that company, and its own privacy policy applies to that step. The app receives only the information listed in section 1.</p>
 
 <h2 id="en-rights">6. Your rights and how to exercise them</h2>
 <ul>
@@ -257,7 +263,7 @@ html[lang="ko"] .en,html[lang="en"] .ko{display:none}
 
 <h2 id="en-change">11. Changes to this policy</h2>
 <p>If this policy changes, we will announce it on this page 7 days before it takes effect. If a change is unfavorable to you or adds new items we collect, we will also notify you inside the app.</p>
-<p class="meta">Announced and effective: November 18, 2026</p>
+<p class="meta">Announced: December 12, 2026 · Effective: December 19, 2026 (previous version effective November 18, 2026)</p>
 </div>
 </main>
 <script>if(/emb/.test(document.documentElement.className))document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^=\"#\"]");if(a){e.preventDefault();var el=document.getElementById(a.getAttribute("href").slice(1));if(el)el.scrollIntoView()}});
