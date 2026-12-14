@@ -1,0 +1,27 @@
+name: Supabase keepalive
+
+# Supabase 무료 플랜은 7일 동안 데이터베이스 활동이 적으면 프로젝트를 일시정지합니다.
+# 3일마다 데이터베이스에 가벼운 조회를 한 번 보내 활동을 남깁니다.
+on:
+  schedule:
+    - cron: "17 21 */3 * *"   # 3일마다 06:17 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Query the database
+        run: |
+          URL=$(grep -o 'ACU="[^"]*"' www/index.html | head -1 | cut -d'"' -f2)
+          KEY=$(grep -o 'ACK="[^"]*"' www/index.html | head -1 | cut -d'"' -f2)
+          test -n "$URL" && test -n "$KEY"
+          code=$(curl -s -o /tmp/out -w '%{http_code}' \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
+            "$URL/rest/v1/profiles?select=id&limit=1")
+          echo "HTTP $code"
+          test "$code" = "200"
